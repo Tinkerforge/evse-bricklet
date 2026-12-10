@@ -145,6 +145,10 @@ BootloaderHandleMessageResponse set_charging_slot(const SetChargingSlot *data) {
 	charging_slot.active[data->slot]              = data->active;
 	charging_slot.clear_on_disconnect[data->slot] = data->clear_on_disconnect;
 
+	if(data->slot == CHARGING_SLOT_LOAD_MANAGEMENT) {
+		iec61851.load_management_last_update = system_timer_get_ms();
+	}
+
 	return HANDLE_MESSAGE_RESPONSE_EMPTY;
 }
 
@@ -156,6 +160,10 @@ BootloaderHandleMessageResponse set_charging_slot_max_current(const SetChargingS
 
 	if((data->max_current > 0) && ((data->max_current < 6000) || (data->max_current > 32000))) {
 		return HANDLE_MESSAGE_RESPONSE_INVALID_PARAMETER;
+	}
+
+	if(data->slot == CHARGING_SLOT_LOAD_MANAGEMENT) {
+		iec61851.load_management_last_update = system_timer_get_ms();
 	}
 
 	// The charge manager charging slot needs the "clear on disconnect" feature level triggered instead of edge triggered
@@ -181,6 +189,10 @@ BootloaderHandleMessageResponse set_charging_slot_active(const SetChargingSlotAc
 	}
 
 	charging_slot.active[data->slot] = data->active;
+
+	if(data->slot == CHARGING_SLOT_LOAD_MANAGEMENT) {
+		iec61851.load_management_last_update = system_timer_get_ms();
+	}
 
 	return HANDLE_MESSAGE_RESPONSE_EMPTY;
 }

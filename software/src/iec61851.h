@@ -67,6 +67,8 @@ typedef struct {
 	uint32_t last_error_time;
 
 	uint32_t time_in_b2;
+
+	uint32_t load_management_last_update;
 } IEC61851;
 
 extern IEC61851 iec61851;

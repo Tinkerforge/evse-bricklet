@@ -106,3 +106,6 @@
 
 2026-09-10: 2.1.15 (62f69317)
 - Handle clear on disconnect for charge manager slot as level trigger
+
+2026-12-10: 2.1.16 (TBD)
+- Set charge manager slot to 0A if it is not updated for 30s
